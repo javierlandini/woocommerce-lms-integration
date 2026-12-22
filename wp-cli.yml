@@ -1,0 +1,2 @@
+# WP-CLI runs from the project root; WordPress lives in web/.
+path: web

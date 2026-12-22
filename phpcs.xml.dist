@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<ruleset name="LMS Course Commerce">
+	<description>WordPress Coding Standards for the project plugin and child theme.</description>
+
+	<file>web/wp-content/plugins/lms-course-commerce</file>
+	<!-- Milestone 2 adds: <file>web/wp-content/themes/catalog-child</file> -->
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<config name="minimum_supported_wp_version" value="6.5"/>
+	<config name="testVersion" value="8.1-"/>
+
+	<rule ref="WordPress-Extra"/>
+	<rule ref="WordPress-Docs"/>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<!-- Text domain and global prefixes are checked so nothing collides with core or other plugins. -->
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="lms-course-commerce"/>
+				<element value="catalog-child"/>
+			</property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="lmscc"/>
+				<element value="LmsCourseCommerce"/>
+				<element value="catalog_child"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- The plugin uses PSR-4 class files under src/ (like WooCommerce's own src/),
+	     so the WordPress "class-foo-bar.php" file naming rule does not apply there. -->
+	<rule ref="WordPress.Files.FileName">
+		<exclude-pattern>*/src/*</exclude-pattern>
+	</rule>
+</ruleset>

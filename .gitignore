@@ -1,0 +1,26 @@
+# WordPress core and third-party code are installed by `ddev setup`, not committed.
+/web/*
+!/web/wp-content/
+/web/wp-content/*
+!/web/wp-content/plugins/
+/web/wp-content/plugins/*
+!/web/wp-content/plugins/lms-course-commerce/
+!/web/wp-content/themes/
+/web/wp-content/themes/*
+!/web/wp-content/themes/catalog-child/
+
+# Dev tooling
+/vendor/
+/node_modules/
+/test-results/
+/playwright-report/
+
+# Secrets: never commit these.
+.env
+.ddev/.env
+wp-config-local.php
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

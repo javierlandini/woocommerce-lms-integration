@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+## Description: Download WordPress, install the site and WooCommerce, activate the project plugin.
+## Usage: setup
+## Example: ddev setup
+
+set -euo pipefail
+cd /var/www/html
+
+if [ ! -f web/wp-includes/version.php ]; then
+	echo "Downloading WordPress core..."
+	# --skip-content: keep our own wp-content; don't add Hello Dolly or default themes.
+	wp core download --skip-content
+fi
+
+if ! wp core is-installed 2>/dev/null; then
+	echo "Installing WordPress..."
+	# Local-only throwaway admin account; never reuse these credentials anywhere.
+	wp core install \
+		--url="${DDEV_PRIMARY_URL}" \
+		--title="Course Catalog (demo)" \
+		--admin_user=admin \
+		--admin_password=admin \
+		--admin_email=admin@example.test \
+		--skip-email
+fi
+
+wp rewrite structure '/%postname%/' --hard
+
+# Storefront is WooCommerce's own classic theme. Milestone 2 adds a child theme on top.
+wp theme is-installed storefront || wp theme install storefront
+wp theme activate storefront
+
+wp plugin is-installed woocommerce || wp plugin install woocommerce
+wp plugin activate woocommerce
+
+# Skip the WooCommerce onboarding wizard and set basic store settings.
+wp option update woocommerce_onboarding_profile '{"skipped":true}' --format=json
+wp option update woocommerce_currency USD
+wp option update woocommerce_default_country US:NJ
+wp option update woocommerce_store_address "1 Demo Street"
+wp option update woocommerce_store_city "Demo City"
+wp option update woocommerce_store_postcode "07001"
+wp option update woocommerce_coming_soon no
+
+wp plugin activate lms-course-commerce
+
+echo
+echo "Done. Site: ${DDEV_PRIMARY_URL}  Admin: ${DDEV_PRIMARY_URL}/wp-admin (see README for the local login)"
