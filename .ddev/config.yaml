@@ -9,3 +9,6 @@ database:
   version: "10.11"
 # WordPress core, WooCommerce and other third-party code are NOT committed.
 # `ddev setup` (see .ddev/commands/web/setup) downloads and installs them.
+web_environment:
+  # wp_get_environment_type() reads this env var; it gates local-only code such as the Litmos mock.
+  - WP_ENVIRONMENT_TYPE=local

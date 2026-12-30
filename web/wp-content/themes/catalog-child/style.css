@@ -1,0 +1,92 @@
+/*
+Theme Name:   Catalog Child
+Description:  Course catalog child theme. Parent is Storefront; change "Template" to Divi to run it on Divi.
+Template:     storefront
+Version:      0.1.0
+Requires PHP: 8.1
+License:      GPL-2.0-or-later
+Text Domain:  catalog-child
+*/
+
+.catalog-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	gap: 1.5rem;
+	margin: 0 0 2rem;
+	list-style: none;
+}
+
+.course-card {
+	display: flex;
+	flex-direction: column;
+	padding: 1.5rem;
+	border: 1px solid #e5e5e5;
+	border-radius: 6px;
+	background: #fff;
+}
+
+/* post_class() adds .hentry, which Storefront gives a large bottom margin. */
+.catalog-grid .course-card {
+	margin: 0;
+}
+
+.course-card__title {
+	margin: 0 0 0.5rem;
+	font-size: 1.25rem;
+}
+
+.course-card__code {
+	margin: 0 0 0.75rem;
+	color: #6d6d6d;
+	font-size: 0.85rem;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.course-card__excerpt {
+	flex: 1;
+}
+
+.course-price {
+	margin: 0.5rem 0 0;
+	font-weight: 600;
+}
+
+.course-price__member {
+	display: block;
+	color: #2c7a4b;
+	font-size: 0.9rem;
+	font-weight: 400;
+}
+
+.course-badge {
+	display: inline-block;
+	margin-bottom: 0.75rem;
+	padding: 0.15rem 0.6rem;
+	border-radius: 999px;
+	background: #f0e9ff;
+	color: #5a2ea6;
+	font-size: 0.8rem;
+}
+
+.course-details {
+	margin: 2rem 0;
+	padding: 1.5rem;
+	border: 1px solid #e5e5e5;
+	border-radius: 6px;
+}
+
+.course-details dl {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 0.5rem 1.5rem;
+	margin: 0;
+}
+
+.course-details dt {
+	font-weight: 600;
+}
+
+.course-details dd {
+	margin: 0;
+}

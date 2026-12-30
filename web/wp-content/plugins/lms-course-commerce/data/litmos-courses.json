@@ -1,0 +1,68 @@
+[
+	{
+		"Id": "aX9kQ2mP1",
+		"Code": "TPRM-101",
+		"Name": "Third-Party Risk Management Fundamentals",
+		"Active": true,
+		"ForSale": true,
+		"Price": 295.00,
+		"Description": "Core concepts of managing risk across vendors and suppliers.",
+		"EcommerceShortDescription": "Learn the lifecycle of third-party risk: planning, due diligence, contracting, monitoring and offboarding.",
+		"EcommerceLongDescription": "<p>A self-paced introduction to third-party risk management. You will learn how to scope a vendor inventory, tier vendors by inherent risk, run due diligence, write risk-aware contract clauses and monitor vendors over time.</p><p>Includes a final assessment and a certificate of completion.</p>"
+	},
+	{
+		"Id": "bR4tL8nC2",
+		"Code": "TPRM-201",
+		"Name": "Vendor Risk Assessment in Practice",
+		"Active": true,
+		"ForSale": true,
+		"Price": 395.00,
+		"Description": "Hands-on vendor assessments with questionnaires and evidence review.",
+		"EcommerceShortDescription": "Run a vendor assessment end to end: questionnaire, evidence review, findings and remediation.",
+		"EcommerceLongDescription": "<p>Work through realistic vendor assessments. Covers choosing questionnaire depth, validating evidence, rating findings and agreeing remediation plans with vendors.</p>"
+	},
+	{
+		"Id": "cZ7wH3vD3",
+		"Code": "TPRM-210",
+		"Name": "Continuous Monitoring of Suppliers",
+		"Active": true,
+		"ForSale": true,
+		"Price": 245.00,
+		"Description": "Signals, thresholds and workflows for ongoing vendor monitoring.",
+		"EcommerceShortDescription": "Move from annual reviews to continuous monitoring with risk signals and clear escalation paths.",
+		"EcommerceLongDescription": "<p>Design a monitoring program: which external signals to watch, how to set thresholds and how to route alerts to owners.</p>"
+	},
+	{
+		"Id": "dK2pS6jF4",
+		"Code": "PRIV-110",
+		"Name": "Privacy Risk in Outsourcing",
+		"Active": true,
+		"ForSale": true,
+		"Price": 195.00,
+		"Description": "Privacy obligations when personal data is processed by vendors.",
+		"EcommerceShortDescription": "Understand processor obligations, data transfer controls and privacy clauses for vendor contracts.",
+		"EcommerceLongDescription": "<p>Covers data mapping across vendors, processor and sub-processor obligations, cross-border transfers and incident notification duties.</p>"
+	},
+	{
+		"Id": "eM5yB9gH5",
+		"Code": "TPRM-301",
+		"Name": "Building a Third-Party Risk Program",
+		"Active": true,
+		"ForSale": true,
+		"Price": 495.00,
+		"Description": "Governance, policy and metrics for a TPRM program.",
+		"EcommerceShortDescription": "Design governance, policy, roles and metrics for a program that scales with your vendor base.",
+		"EcommerceLongDescription": "<p>For program owners: set risk appetite, write policy and standards, define roles and report meaningful metrics to leadership.</p>"
+	},
+	{
+		"Id": "fQ1rN4kJ6",
+		"Code": "CYB-150",
+		"Name": "Cyber Risk for Vendor Managers (retired)",
+		"Active": false,
+		"ForSale": false,
+		"Price": 0,
+		"Description": "Retired course, kept in the feed to show how inactive courses are handled.",
+		"EcommerceShortDescription": "Retired.",
+		"EcommerceLongDescription": "<p>This course has been retired.</p>"
+	}
+]

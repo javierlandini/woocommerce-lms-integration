@@ -8,6 +8,10 @@
 namespace LmsCourseCommerce;
 
 use LmsCourseCommerce\Admin\CourseMetaBox;
+use LmsCourseCommerce\Cli\CoursesCommand;
+use LmsCourseCommerce\Frontend\CatalogQuery;
+use LmsCourseCommerce\Frontend\CourseSchema;
+use LmsCourseCommerce\Litmos\MockLitmosApi;
 use LmsCourseCommerce\PostType\Course;
 
 defined( 'ABSPATH' ) || exit;
@@ -42,9 +46,16 @@ final class Plugin {
 	 */
 	private function register_hooks(): void {
 		( new Course() )->register_hooks();
+		( new MockLitmosApi() )->register_hooks();
+		( new CatalogQuery() )->register_hooks();
+		( new CourseSchema() )->register_hooks();
 
 		if ( is_admin() ) {
 			( new CourseMetaBox() )->register_hooks();
+		}
+
+		if ( defined( 'WP_CLI' ) && WP_CLI ) {
+			\WP_CLI::add_command( 'lmscc courses', CoursesCommand::class );
 		}
 	}
 

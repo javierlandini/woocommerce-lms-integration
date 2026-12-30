@@ -26,9 +26,9 @@ fi
 
 wp rewrite structure '/%postname%/' --hard
 
-# Storefront is WooCommerce's own classic theme. Milestone 2 adds a child theme on top.
+# Storefront is WooCommerce's own classic theme; catalog-child is our child theme on top of it.
 wp theme is-installed storefront || wp theme install storefront
-wp theme activate storefront
+wp theme activate catalog-child
 
 wp plugin is-installed woocommerce || wp plugin install woocommerce
 wp plugin activate woocommerce
@@ -43,6 +43,9 @@ wp option update woocommerce_store_postcode "07001"
 wp option update woocommerce_coming_soon no
 
 wp plugin activate lms-course-commerce
+
+# Import courses from the (mock) Litmos feed.
+wp lmscc courses sync --force
 
 echo
 echo "Done. Site: ${DDEV_PRIMARY_URL}  Admin: ${DDEV_PRIMARY_URL}/wp-admin (see README for the local login)"

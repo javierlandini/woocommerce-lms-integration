@@ -53,6 +53,8 @@ add_action(
 	}
 );
 
+require LMSCC_PLUGIN_DIR . 'includes/template-functions.php';
+
 register_activation_hook( __FILE__, array( \LmsCourseCommerce\Plugin::class, 'activate' ) );
 register_deactivation_hook( __FILE__, array( \LmsCourseCommerce\Plugin::class, 'deactivate' ) );
 

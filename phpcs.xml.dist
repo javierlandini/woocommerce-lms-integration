@@ -3,7 +3,7 @@
 	<description>WordPress Coding Standards for the project plugin and child theme.</description>
 
 	<file>web/wp-content/plugins/lms-course-commerce</file>
-	<!-- Milestone 2 adds: <file>web/wp-content/themes/catalog-child</file> -->
+	<file>web/wp-content/themes/catalog-child</file>
 
 	<arg name="extensions" value="php"/>
 	<arg name="colors"/>
